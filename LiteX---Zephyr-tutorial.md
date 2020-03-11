@@ -293,7 +293,7 @@ flterm --port /dev/ttyUSB0 --kernel <path_to_zephyr.bin> --kernel-adr 0x40000000
 If you configured TFTP server properly you can just rename the obtained `zephyr.bin` to `boot.bin`. And copy it to your TFPT server directory i.e. `/tftpboot` (if you used the tutorial from previous steps). You should also change your computer IP to `192.168.1.100` because the LiteX bootloader expects that.
 
 ```
-sudo ifconfig ethernetid 192.168.1.100
+sudo ifconfig <ethernetid> 192.168.1.100
 mv zephyr.bin boot.bin
 cp boot.bin /tftpboot/boot.bin
 ```
