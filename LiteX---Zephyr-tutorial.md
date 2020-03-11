@@ -18,6 +18,9 @@ This tutorial assumes that you are using `Debian` distribution.
    2. [Program the Chip](#program-the-chip)
 3. [Prepare Zephyr OS Application](#prepare-zephyr-os-application)
    1. [Follow the Zephyr Tutorial](#follow-the-zephyr-tutorial)
+4. [Shortcuts](#Shortcuts)
+   1. [Litex Buldenv](#litex-buildenv)
+   2. [Other](#other)
 
 ## Prerequisites
 
@@ -94,6 +97,12 @@ Install the migen library using:
 pip3 install migen
 ```
 
+Install required LiteX cores libraries:
+```
+pip3 install git+https://github.com/enjoy-digital/litedram.git 
+pip3 install git+https://github.com/enjoy-digital/liteeth.git
+```
+
 ### xc3sprog
 
 1. Download the `xc3sprog` program from [this repository](#https://github.com/antmicro/xc3sprog):
@@ -132,7 +141,7 @@ sudo usermod -a -G dialout $USER
 
 3. Reboot your computer
 
-## Prepare basic bitstreambasi
+## Prepare basic bitstream
 
 ### Compile the bitstream
 
@@ -248,8 +257,53 @@ Memspeed Writes: 229Mbps Reads: 245Mbps
 ...
 ```
 
-## Prepare Zephyr OS Application
+## Zephyr OS Application
 
-### Follow the Zephyr tutorial
+### Zephyr tutorial
 
-Follow the [Zephyr Getting-Started tutorial](#https://docs.zephyrproject.org/latest/getting_started/index.html) to create a basic application for the system.
+Follow the [Zephyr Getting-Started tutorial](#https://docs.zephyrproject.org/latest/getting_started/index.html) to prepare all the tools needed by the Zephyr OS.
+
+### Compiling Examples
+
+Zephyr OS contains some basic examples. In order to compile the `hello_world` example for Vexriscv CPU on the Arty Board, you will need to use the following commands:
+
+```
+source zephyr-env.sh
+cd samples/hello_world
+mkdir build
+cd build
+cmake -DBOARD=litex_vexriscv ..
+make -j$(nproc)
+```
+
+Note that you have to set the `ZEPHYR_TOOLCHAIN_VARIANT` and `ZEPHYR_SDK_INSTALL_DIR` variables, according to the [Zephyr Getting-Started tutorial](#https://docs.zephyrproject.org/latest/getting_started/index.html)
+
+## Booting the application 
+
+### Serial
+
+For booting the application from serial you can use [flterm](https://github.com/timvideos/flterm):
+
+```
+flterm --port /dev/ttyUSB0 --kernel <path_to_zephyr.bin> --kernel-adr 0x40000000
+```
+
+### Ethernet (recommended)
+
+If you configured TFTP server properly you can just rename the obtained `zephyr.bin` to `boot.bin`. And copy it to your TFPT server directory i.e. `/tftpboot` (if you used the tutorial from previous steps). You should also change your computer IP to `192.168.1.100` because the LiteX bootloader expects that.
+
+```
+sudo ifconfig ethernetid 192.168.1.100
+mv zephyr.bin boot.bin
+cp boot.bin /tftpboot/boot.bin
+```
+
+### Litex Buldenv
+
+[LiteX Buildenv](https://github.com/timvideos/litex-buildenv) is a project which creates an advanced building environment for the LiteX ecosystem.
+
+More informations how to run Zephyr using LiteX Buildenv can be found in [the project's Wiki](https://github.com/timvideos/litex-buildenv/wiki/Zephyr)
+
+### Other
+
+[This repository](https://github.com/rw1nkler/litex-zephyr-build) contains a minimalistic setup for LiteX-Zephyr development.
