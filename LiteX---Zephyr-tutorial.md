@@ -105,17 +105,27 @@ pip3 install git+https://github.com/enjoy-digital/liteeth.git
 
 ### xc3sprog
 
-1. Download the `xc3sprog` program from [this repository](#https://github.com/antmicro/xc3sprog):
+1. Install prerequisites:
+
+```
+sudo apt install -y libusb-dev libftdi-dev
+```
+
+And libftd2xx (version 1.4.8) from the website:
+https://www.ftdichip.com/Drivers/D2XX.htm
+
+2. Download the `xc3sprog` program from [this repository](#https://github.com/antmicro/xc3sprog):
 
 ```
 git clone --recursive https://github.com/antmicro/xc3sprog
 ```
 
-2. Build and install the program
+3. Build and install the program
 
 ```
 cd xc3sprog
 mkdir build
+cd build
 cmake ..
 make -j$(nproc)
 sudo make install
