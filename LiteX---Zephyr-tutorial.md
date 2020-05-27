@@ -1,7 +1,7 @@
 # LiteX - Zephyr tutorial
 
 This tutorial shows how to generate basic CPU using LiteX SoC Builder and flush it to the board.
-The whole process is demonstrated using [VexRiscv CPU](https://github.com/SpinalHDL/VexRiscv)VexRiscv CPU and [Digilent Arty Board](https://reference.digilentinc.com/reference/programmable-logic/arty-a7/reference-manual).
+The whole process is demonstrated using [VexRiscv CPU](https://github.com/SpinalHDL/VexRiscv) and [Digilent Arty Board](https://reference.digilentinc.com/reference/programmable-logic/arty-a7/reference-manual).
 
 This tutorial assumes that you are using `Debian` distribution.
 
